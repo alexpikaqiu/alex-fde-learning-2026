@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDE 工程师 8 周成长路径 · 全职学习版</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --primary: #4f46e5;
+    --primary-light: #eef2ff;
+    --primary-dark: #3730a3;
+    --text: #1f2937;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --warning: #f59e0b;
+    --warning-light: #fef3c7;
+    --danger: #ef4444;
+    --pink: #ec4899;
+    --purple: #7c3aed;
+    --shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 30px rgba(79,70,229,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 24px 16px;
+  }
+  .container { max-width: 1180px; margin: 0 auto; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+    color: white;
+    padding: 40px 32px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+  header h1 { font-size: 32px; margin-bottom: 8px; position: relative; }
+  header p { opacity: 0.95; font-size: 16px; position: relative; }
+  header .badges { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; position: relative; }
+  header .badge {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section-title {
+    font-size: 22px;
+    margin: 36px 0 18px;
+    color: var(--text);
+    border-left: 5px solid var(--primary);
+    padding-left: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: -10px 0 18px 19px;
+  }
+
+  /* Mind Map */
+  .mindmap {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .mindmap-svg { width: 100%; height: auto; max-height: 520px; }
+
+  /* Stage Cards */
+  .stage-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    border-top: 5px solid;
+    margin-bottom: 18px;
+  }
+  .stage-card.s1 { border-top-color: #4f46e5; }
+  .stage-card.s2 { border-top-color: #7c3aed; }
+  .stage-card.s3 { border-top-color: #ec4899; }
+  .stage-card.s4 { border-top-color: #f59e0b; }
+  .stage-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .stage-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .s1 .stage-num { background: #4f46e5; }
+  .s2 .stage-num { background: #7c3aed; }
+  .s3 .stage-num { background: #ec4899; }
+  .s4 .stage-num { background: #f59e0b; }
+  .stage-title-block { flex: 1; min-width: 200px; }
+  .stage-title-block h3 { font-size: 19px; color: var(--text); margin-bottom: 2px; }
+  .stage-title-block .week-tag { font-size: 13px; color: var(--text-muted); }
+  .stage-grid-2 {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 768px) {
+    .stage-grid-2 { grid-template-columns: 1fr; }
+  }
+  .stage-block h4 {
+    font-size: 14px;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stage-block ul { list-style: none; }
+  .stage-block ul li {
+    padding: 5px 0 5px 18px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .stage-block ul li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: bold;
+  }
+  .milestone-box {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 4px;
+  }
+  .milestone-box h4 { color: #92400e; font-size: 14px; margin-bottom: 8px; }
+  .milestone-box .milestone-item {
+    background: white;
+    border-left: 3px solid #f59e0b;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+  }
+  .milestone-box .milestone-item:last-child { margin-bottom: 0; }
+  .milestone-box .milestone-item strong { color: #92400e; }
+
+  /* Timeline */
+  .timeline {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .timeline-row:last-child { border-bottom: none; }
+  .timeline-week {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: center;
+    padding: 6px 0;
+    background: var(--primary-light);
+    border-radius: 8px;
+  }
+  .timeline-row.milestone-week .timeline-week {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+  }
+  .timeline-content { font-size: 14px; }
+  .timeline-content .star { color: #f59e0b; font-weight: 700; margin-right: 4px; }
+
+  /* Two-column grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h3 {
+    font-size: 16px;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card ul { list-style: none; }
+  .card ul li {
+    padding: 5px 0 5px 18px;
+    position: relative;
+    font-size: 13.5px;
+  }
+  .card ul li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+  }
+
+  /* Quote/Tip */
+  .tip-box {
+    background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 100%);
+    border-left: 4px solid var(--primary);
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #3730a3;
+  }
+  .tip-box strong { color: var(--primary-dark); }
+
+  /* Future work section */
+  .future-section {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .future-section .intro {
+    background: var(--success-light);
+    border-left: 3px solid var(--success);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #065f46;
+  }
+  .future-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .future-card {
+    background: #f9fafb;
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid var(--border);
+  }
+  .future-card h4 {
+    font-size: 14px;
+    color: var(--success);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .future-card ul { list-style: none; }
+  .future-card ul li {
+    padding: 4px 0 4px 16px;
+    position: relative;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .future-card ul li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    color: var(--success);
+    font-weight: bold;
+  }
+
+  /* Principles */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .principle {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 16px;
+    border-left: 4px solid var(--primary);
+    box-shadow: var(--shadow);
+  }
+  .principle .num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .principle .title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .principle .desc { font-size: 12.5px; color: var(--text-muted); }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 36px;
+    padding: 20px;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 24px; }
+    .stage-head { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <h1>🚀 FDE 工程师 · 8 周成长路径</h1>
+    <p>从 PM 转岗 FDE 的全职学习版路线 · 理论 + 基础技能优先 · 进阶能力在工作中沉淀</p>
+    <div class="badges">
+      <span class="badge">📅 8 周（56 天）</span>
+      <span class="badge">⏱️ 每天 7-8 小时</span>
+      <span class="badge">🎯 4 个关键节点</span>
+      <span class="badge">📦 2 个完整项目</span>
+      <span class="badge">🧪 4 次阶段测试</span>
+    </div>
+  </header>
+
+  <!-- 思维导图 / 框架图 -->
+  <h2 class="section-title">🧭 整体框架与关键节点</h2>
+  <p class="section-subtitle">一张图看清 8 周从"编程入门"到"拿下 Offer"的完整路径，⭐ 标注的为关键节点</p>
+  <div class="mindmap">
+    <svg viewBox="0 0 1180 520" class="mindmap-svg" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4f46e5"/>
+          <stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7c3aed"/>
+          <stop offset="100%" stop-color="#ec4899"/>
+        </linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ec4899"/>
+          <stop offset="100%" stop-color="#f59e0b"/>
+        </linearGradient>
+        <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+        <filter id="shadow">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+        </filter>
+      </defs>
+
+      <!-- Center -->
+      <rect x="490" y="220" width="200" height="80" rx="40" fill="url(#g1)" filter="url(#shadow)"/>
+      <text x="590" y="252" text-anchor="middle" fill="white" font-size="16" font-weight="700">FDE 工程师</text>
+      <text x="590" y="275" text-anchor="middle" fill="white" font-size="13">8 周成长路径</text>
+
+      <!-- 4 branches to stages -->
+      <!-- W1-W2 -->
+      <line x1="490" y1="240" x2="200" y2="120" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4,4"/>
+      <line x1="490" y1="260" x2="200" y2="400" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4,4"/>
+      <line x1="690" y1="260" x2="980" y2="400" stroke="#ec4899" stroke-width="2" stroke-dasharray="4,4"/>
+      <line x1="690" y1="240" x2="980" y2="120" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,4"/>
+
+      <!-- Stage 1: Top-Left -->
+      <g>
+        <rect x="40" y="60" width="320" height="120" rx="12" fill="white" stroke="#4f46e5" stroke-width="2" filter="url(#shadow)"/>
+        <rect x="40" y="60" width="320" height="32" rx="12" fill="#4f46e5"/>
+        <text x="60" y="82" fill="white" font-size="14" font-weight="700">阶段 1 · W1-W2 · 编程底子</text>
+        <text x="60" y="115" fill="#1f2937" font-size="12.5" font-weight="600">核心：Python / Linux / Git / SQL / LLM API</text>
+        <text x="60" y="138" fill="#1f2937" font-size="12.5" font-weight="600">产出：CLI 小工具（GitHub 仓库）</text>
+        <text x="60" y="165" fill="#92400e" font-size="13" font-weight="700">⭐ 节点 D14：阶段 1 测试 ≥ 80 分</text>
+      </g>
+
+      <!-- Stage 2: Bottom-Left -->
+      <g>
+        <rect x="40" y="340" width="320" height="120" rx="12" fill="white" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+        <rect x="40" y="340" width="320" height="32" rx="12" fill="#7c3aed"/>
+        <text x="60" y="362" fill="white" font-size="14" font-weight="700">阶段 2 · W3-W4 · LLM + RAG + Agent</text>
+        <text x="60" y="395" fill="#1f2937" font-size="12.5" font-weight="600">核心：Transformer / RAG / Agent / LangChain</text>
+        <text x="60" y="418" fill="#1f2937" font-size="12.5" font-weight="600">产出：项目 1 · 智能客服 RAG 机器人</text>
+        <text x="60" y="445" fill="#92400e" font-size="13" font-weight="700">⭐ 节点 D28：项目 1 本地 Demo</text>
+      </g>
+
+      <!-- Stage 3: Bottom-Right -->
+      <g>
+        <rect x="820" y="340" width="320" height="120" rx="12" fill="white" stroke="#ec4899" stroke-width="2" filter="url(#shadow)"/>
+        <rect x="820" y="340" width="320" height="32" rx="12" fill="#ec4899"/>
+        <text x="840" y="362" fill="white" font-size="14" font-weight="700">阶段 3 · W5-W6 · 部署 + API</text>
+        <text x="840" y="395" fill="#1f2937" font-size="12.5" font-weight="600">核心：FastAPI / Docker / vLLM / 云部署</text>
+        <text x="840" y="418" fill="#1f2937" font-size="12.5" font-weight="600">产出：项目 2 · RAG 服务公网部署</text>
+        <text x="840" y="445" fill="#92400e" font-size="13" font-weight="700">⭐ 节点 D42：项目 2 公网可访问</text>
+      </g>
+
+      <!-- Stage 4: Top-Right -->
+      <g>
+        <rect x="820" y="60" width="320" height="120" rx="12" fill="white" stroke="#f59e0b" stroke-width="2" filter="url(#shadow)"/>
+        <rect x="820" y="60" width="320" height="32" rx="12" fill="#f59e0b"/>
+        <text x="840" y="82" fill="white" font-size="14" font-weight="700">阶段 4 · W7-W8 · 求职 + Offer</text>
+        <text x="840" y="115" fill="#1f2937" font-size="12.5" font-weight="600">核心：作品集 / 简历 / 模拟面试 / 投递</text>
+        <text x="840" y="138" fill="#1f2937" font-size="12.5" font-weight="600">产出：作品集 + FDE 简历 + Offer</text>
+        <text x="840" y="165" fill="#92400e" font-size="13" font-weight="700">⭐ 节点 D56：拿到 Offer</text>
+      </g>
+
+      <!-- Bottom support layer -->
+      <rect x="200" y="478" width="780" height="28" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-dasharray="4,4"/>
+      <text x="590" y="497" text-anchor="middle" fill="#4f46e5" font-size="12" font-weight="600">
+        贯穿全程：每日打卡 · 周末复盘 · 4 次阶段测试 · 5 个核心心法
+      </text>
+    </svg>
+  </div>
+
+  <!-- 4 阶段详细 -->
+  <h2 class="section-title">🎯 4 个阶段：核心内容 + 关键节点</h2>
+  <p class="section-subtitle">每个阶段都有明确的核心交付物，标 ⭐ 的为该阶段必须打卡的硬性节点</p>
+
+  <!-- Stage 1 -->
+  <div class="stage-card s1">
+    <div class="stage-head">
+      <div class="stage-num">1</div>
+      <div class="stage-title-block">
+        <h3>编程 + Linux + 工程底子</h3>
+        <div class="week-tag">W1-W2 · Day 1-14 · 每天 7-8h</div>
+      </div>
+    </div>
+    <div class="stage-grid-2">
+      <div class="stage-block">
+        <h4>📚 核心内容</h4>
+        <ul>
+          <li><strong>Python 3.11+</strong>：语法、函数、类、异常、文件 IO、venv/poetry 虚拟环境</li>
+          <li><strong>Git 全流程</strong>：clone / add / commit / push / branch / PR / 冲突解决</li>
+          <li><strong>Linux 命令行</strong>：cd / ls / cat / grep / ssh / scp / vim / curl / 管道</li>
+          <li><strong>SQL 基础</strong>：SELECT / WHERE / JOIN / GROUP BY / 子查询（会用即可）</li>
+          <li><strong>第一次 LLM API 调用</strong>：OpenAI / DeepSeek / 智谱 GLM 协议一致</li>
+          <li><strong>Prompt Engineering 入门</strong>：CRISPE / Few-shot / 结构化输出</li>
+        </ul>
+      </div>
+      <div class="stage-block">
+        <div class="milestone-box">
+          <h4>⭐ 关键节点</h4>
+          <div class="milestone-item">
+            <strong>D7</strong>：Todo List CLI 项目完成 + GitHub 仓库可访问
+          </div>
+          <div class="milestone-item">
+            <strong>D14</strong>：Stage 1 测试 ≥ 80 分 + GitHub 至少 5 个 commit
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 2 -->
+  <div class="stage-card s2">
+    <div class="stage-head">
+      <div class="stage-num">2</div>
+      <div class="stage-title-block">
+        <h3>LLM 理论 + RAG + Agent</h3>
+        <div class="week-tag">W3-W4 · Day 15-28 · 每天 7-8h</div>
+      </div>
+    </div>
+    <div class="stage-grid-2">
+      <div class="stage-block">
+        <h4>📚 核心内容</h4>
+        <ul>
+          <li><strong>Transformer 原理</strong>：Self-Attention 公式、QKV 含义、Encoder-Decoder</li>
+          <li><strong>LLM 关键概念</strong>：Token / 上下文窗口 / 温度 / Top-p / System Prompt</li>
+          <li><strong>Embedding 与向量检索</strong>：cosine similarity、向量库 ChromaDB</li>
+          <li><strong>RAG 全流程</strong>：文档切片 → Embedding → 检索 → 拼接 → 生成</li>
+          <li><strong>Agent 原理</strong>：ReAct / Tool Use / Function Calling</li>
+          <li><strong>LangChain / LangGraph</strong>：Chain / Retriever / Agent / Tool 实战</li>
+          <li><strong>流式输出（SSE）+ JSON Mode 结构化输出</strong></li>
+        </ul>
+      </div>
+      <div class="stage-block">
+        <div class="milestone-box">
+          <h4>⭐ 关键节点</h4>
+          <div class="milestone-item">
+            <strong>D21</strong>：能讲清 Transformer 自注意力机制 + 画出架构图
+          </div>
+          <div class="milestone-item">
+            <strong>D28</strong>：<strong>项目 1 上线（本地）</strong>——智能客服 RAG 机器人可对话 + Stage 2 测试 ≥ 80 分
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 3 -->
+  <div class="stage-card s3">
+    <div class="stage-head">
+      <div class="stage-num">3</div>
+      <div class="stage-title-block">
+        <h3>部署 + API 化</h3>
+        <div class="week-tag">W5-W6 · Day 29-42 · 每天 7-8h</div>
+      </div>
+    </div>
+    <div class="stage-grid-2">
+      <div class="stage-block">
+        <h4>📚 核心内容</h4>
+        <ul>
+          <li><strong>FastAPI</strong>：路由 / 请求体 / Pydantic 校验 / 流式响应（StreamingResponse）</li>
+          <li><strong>Docker 实战</strong>：Dockerfile / docker build / run / docker-compose 多容器</li>
+          <li><strong>vLLM / Ollama</strong>：本地部署开源模型、推理参数调优</li>
+          <li><strong>云服务器基础</strong>：阿里云/腾讯云 GPU 实例、安全组、域名解析、HTTPS</li>
+          <li><strong>CI/CD 入门</strong>：GitHub Actions 自动构建镜像、自动部署</li>
+          <li><strong>性能与成本</strong>：并发、QPS、首字延迟、Token 成本估算</li>
+        </ul>
+      </div>
+      <div class="stage-block">
+        <div class="milestone-box">
+          <h4>⭐ 关键节点</h4>
+          <div class="milestone-item">
+            <strong>D35</strong>：FastAPI + Docker 本地跑通 RAG 服务 + 接口文档可访问
+          </div>
+          <div class="milestone-item">
+            <strong>D42</strong>：<strong>项目 2 部署到公网</strong>（任何人可访问 URL）+ Stage 3 测试 ≥ 80 分
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 4 -->
+  <div class="stage-card s4">
+    <div class="stage-head">
+      <div class="stage-num">4</div>
+      <div class="stage-title-block">
+        <h3>求职 + 面试迭代</h3>
+        <div class="week-tag">W7-W8 · Day 43-56 · 每天 7-8h</div>
+      </div>
+    </div>
+    <div class="stage-grid-2">
+      <div class="stage-block">
+        <h4>📚 核心内容</h4>
+        <ul>
+          <li><strong>作品集打磨</strong>：每个项目配 README + 架构图 + 3 分钟 Demo 视频</li>
+          <li><strong>FDE 专属简历</strong>：技术深度 + 业务成果双线，附 2 个项目链接</li>
+          <li><strong>模拟面试</strong>：自我介绍 1 分钟、5 个高频技术题、3 个项目深挖问题</li>
+          <li><strong>投递策略</strong>：目标公司分级、JD 关键词匹配、面试问题反推</li>
+          <li><strong>谈薪与 Offer 选择</strong>：FDE 薪资结构、股票/期权/签字费谈判</li>
+          <li><strong>持续学习路径</strong>：入职后 3-6 个月补什么（见后文）</li>
+        </ul>
+      </div>
+      <div class="stage-block">
+        <div class="milestone-box">
+          <h4>⭐ 关键节点</h4>
+          <div class="milestone-item">
+            <strong>D49</strong>：作品集 + 简历 + 模拟面试各完成 1 版
+          </div>
+          <div class="milestone-item">
+            <strong>D56</strong>：<strong>投递 ≥ 10 家</strong> + 至少 2 个面试 + Stage 4 测试 ≥ 80 分
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 Week Timeline -->
+  <h2 class="section-title">📅 8 周时间轴（含关键节点）</h2>
+  <p class="section-subtitle">标 <span style="color:#f59e0b;font-weight:700;">⭐</span> 的为里程碑周，必须达成才能进入下一阶段</p>
+  <div class="timeline">
+    <div class="timeline-row">
+      <div class="timeline-week">W1</div>
+      <div class="timeline-content">Python 基础 + Linux 命令 + Git 入门 → 产出：Todo List CLI</div>
+    </div>
+    <div class="timeline-row milestone-week">
+      <div class="timeline-week">⭐ W2</div>
+      <div class="timeline-content">Python 进阶 + SQL + 第一次 LLM API 调用 → <span class="star">节点 D14：阶段 1 测试 ≥ 80 分 + GitHub 有 1 个 Python 项目</span></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-week">W3</div>
+      <div class="timeline-content">Transformer 原理 + Prompt + Embedding + RAG 理论</div>
+    </div>
+    <div class="timeline-row milestone-week">
+      <div class="timeline-week">⭐ W4</div>
+      <div class="timeline-content">LangChain + Agent + 项目 1 实战 → <span class="star">节点 D28：项目 1 本地 Demo 可演示</span></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-week">W5</div>
+      <div class="timeline-content">FastAPI + Docker 基础 + 接口设计</div>
+    </div>
+    <div class="timeline-row milestone-week">
+      <div class="timeline-week">⭐ W6</div>
+      <div class="timeline-content">vLLM/Ollama + 项目 2 上云 → <span class="star">节点 D42：项目 2 公网 URL 可访问</span></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-week">W7</div>
+      <div class="timeline-content">作品集 + 简历 + 模拟面试 → 产出：1 份作品集 + 1 份 FDE 简历</div>
+    </div>
+    <div class="timeline-row milestone-week">
+      <div class="timeline-week">⭐ W8</div>
+      <div class="timeline-content">投递 + 面试迭代 → <span class="star">节点 D56：投递 ≥ 10 家 + 至少 2 个面试 + 拿 Offer</span></div>
+    </div>
+  </div>
+
+  <!-- P0 Skills -->
+  <h2 class="section-title">✅ 8 周内必学技能（P0）</h2>
+  <p class="section-subtitle">这是简历上必须能讲清楚的硬技能，按周排布</p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>🐍 编程与工程基础（W1-W2）</h3>
+      <ul>
+        <li>Python 3.11+：语法、函数、类、异常、文件 IO、虚拟环境</li>
+        <li>Git：clone / add / commit / push / branch / PR</li>
+        <li>Linux：cd / ls / cat / grep / ssh / scp / vim / curl</li>
+        <li>SQL：SELECT / WHERE / JOIN / GROUP BY</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🧠 LLM 理论（W3）</h3>
+      <ul>
+        <li>Transformer 原理：Self-Attention + QKV</li>
+        <li>Token / 上下文窗口 / 温度 / Top-p</li>
+        <li>Prompt Engineering：CRISPE / CO-STAR / Few-shot</li>
+        <li>Embedding + 向量检索 + ChromaDB</li>
+        <li>RAG 原理：检索 → 拼接 → 生成</li>
+        <li>Agent 原理：ReAct / Tool Use / Function Calling</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🔗 FDE 核心技术（W4）</h3>
+      <ul>
+        <li>LangChain / LangGraph：Chain / Retriever / Agent / Tool</li>
+        <li>Function Calling / Tool Use</li>
+        <li>流式输出（SSE）</li>
+        <li>结构化输出（JSON Mode）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🚀 部署与 API（W5-W6）</h3>
+      <ul>
+        <li>FastAPI：路由 / 请求体 / 流式响应</li>
+        <li>Docker：Dockerfile / build / run / compose</li>
+        <li>vLLM / Ollama：本地部署开源模型</li>
+        <li>云服务器：1 台 GPU 实例 + 安全组 + 域名</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🎤 软技能（贯穿全程）</h3>
+      <ul>
+        <li>技术方案 PPT：场景 → 架构 → 效果 → 成本</li>
+        <li>README + 3 分钟 Demo 视频</li>
+        <li>用客户语言讲技术：业务价值 > 技术细节</li>
+        <li>跨部门沟通与需求拆解（PM 经验复用）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🎁 你的起点优势（不重学）</h3>
+      <ul>
+        <li>✅ 业务理解力（智能客服 / OA / HR 业务）</li>
+        <li>✅ 需求拆解与跨部门沟通</li>
+        <li>✅ 文档与 PPT 输出能力</li>
+        <li>✅ 项目管理与客户对接经验</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 策略说明：</strong>理论 + 最基础技能优先，确保 8 周内能 demo、能讲清楚、能投递。进阶能力（K8s / vLLM 源码 / 量化）全部放到入职后结合工作实践运用，<strong>不需要在求职期啃完</strong>，写在简历"未来 3-6 个月计划"里即可。
+  </div>
+
+  <!-- 后续结合工作实践运用 -->
+  <h2 class="section-title">🌱 后续结合工作实践运用（不占用 8 周）</h2>
+  <p class="section-subtitle">这些是加分项，面试时可以提，<strong>不需要在 8 周内学</strong>，写在简历"未来 3-6 个月计划"里，入职后结合实际工作场景逐步掌握</p>
+  <div class="future-section">
+    <div class="intro">
+      📌 <strong>为什么这样安排：</strong>FDE 真正的深度来自"客户业务 + 真实场景"——在工作中遇到具体问题时，参照下面的清单去补，比抽象地"提前学"效率高 5-10 倍。这些是"方向感"而非"任务清单"。
+    </div>
+    <div class="future-grid">
+      <div class="future-card">
+        <h4>📦 进阶推理框架</h4>
+        <ul>
+          <li>vLLM 源码（Scheduler / PagedAttention）</li>
+          <li>SGLang / TensorRT-LLM / Triton</li>
+          <li>模型量化：GPTQ / AWQ / GGUF / bitsandbytes</li>
+        </ul>
+      </div>
+      <div class="future-card">
+        <h4>☸️ 分布式与高可用</h4>
+        <ul>
+          <li>Kubernetes（Pod / Deployment / Service）</li>
+          <li>Ray / KubeRay 分布式推理</li>
+          <li>多机多卡（TP / PP）</li>
+          <li>负载均衡（Nginx / ALB）</li>
+        </ul>
+      </div>
+      <div class="future-card">
+        <h4>📈 监控与运维</h4>
+        <ul>
+          <li>Prometheus + Grafana 监控面板</li>
+          <li>日志收集（ELK / Loki）</li>
+          <li>告警（Alertmanager）</li>
+          <li>性能 profiling（nsys / torch.profiler）</li>
+        </ul>
+      </div>
+      <div class="future-card">
+        <h4>🏢 业务深化</h4>
+        <ul>
+          <li>多模态（视觉 / 语音 / ASR/TTS）</li>
+          <li>数据安全（注入防御 / 脱敏 / 私有化）</li>
+          <li>行业知识（金融 / 医疗 / 政企 / 制造）</li>
+          <li>招投标 / PoC / 商务流程</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 关键心法 -->
+  <h2 class="section-title">🔥 5 条关键心法</h2>
+  <div class="principles">
+    <div class="principle">
+      <div class="num">01</div>
+      <div class="title">理论 30% + 动手 70%</div>
+      <div class="desc">看完 1 小时视频必须跟 2-3 小时代码，光看不练 8 周后什么都不会</div>
+    </div>
+    <div class="principle">
+      <div class="num">02</div>
+      <div class="title">做项目 > 学完整本书</div>
+      <div class="desc">W4 就要有能 demo 的东西，越早能讲给客户听，越早具备 FDE 价值</div>
+    </div>
+    <div class="principle">
+      <div class="num">03</div>
+      <div class="title">每天打勾不间断</div>
+      <div class="desc">连续性 > 单日强度，56 天不中断比偶尔突击 10 小时有效得多</div>
+    </div>
+    <div class="principle">
+      <div class="num">04</div>
+      <div class="title">先查 30 分钟再问</div>
+      <div class="desc">避免"不会就问"的依赖，自学能力是 FDE 区别于外包的核心</div>
+    </div>
+    <div class="principle">
+      <div class="num">05</div>
+      <div class="title">记录所有踩坑</div>
+      <div class="desc">这些是面试的"真实案例素材"，比任何标准答案都有说服力</div>
+    </div>
+  </div>
+
+  <footer>
+    🛠️ WorkBuddy 出品 · FDE 工程师 8 周成长路径（展示版） · 最后更新 2026-06-14<br>
+    本页面仅用于对外展示与分享，实际执行请参考本地 01-06 系列文档
+  </footer>
+</div>
+</body>
+</html>

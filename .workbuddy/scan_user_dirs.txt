@@ -1,0 +1,33 @@
+﻿===== C:\Users\WS 一级子目录大小（按大小排序，Top 15）=====
+AppData                           59,259.97 MB   C:\Users\WS\AppData
+Desktop                            2,666.87 MB   C:\Users\WS\Desktop
+.workbuddy                         1,987.36 MB   C:\Users\WS\.workbuddy
+Documents                          1,134.41 MB   C:\Users\WS\Documents
+Downloads                            681.94 MB   C:\Users\WS\Downloads
+EPPortal_SB1.0                       289.66 MB   C:\Users\WS\EPPortal_SB1.0
+sjgjj-pc-chengdu                     157.05 MB   C:\Users\WS\sjgjj-pc-chengdu
+WPS Cloud Files                       71.41 MB   C:\Users\WS\WPS Cloud Files
+WPSDrive                              53.06 MB   C:\Users\WS\WPSDrive
+.config                                5.59 MB   C:\Users\WS\.config
+.cache                                 3.25 MB   C:\Users\WS\.cache
+Pictures                               0.43 MB   C:\Users\WS\Pictures
+IntelGraphicsProfiles                  0.02 MB   C:\Users\WS\IntelGraphicsProfiles
+Saved Games                            0.00 MB   C:\Users\WS\Saved Games
+Recent                                 0.00 MB   C:\Users\WS\Recent
+
+===== D:\Alex.zhao 一级子目录大小（按大小排序，Top 15）=====
+AAAlex                            31,112.88 MB   D:\Alex.zhao\AAAlex
+产品工作交接文档                          12,283.44 MB   D:\Alex.zhao\产品工作交接文档
+新客服系统                              7,605.04 MB   D:\Alex.zhao\新客服系统
+softtools                          4,007.04 MB   D:\Alex.zhao\softtools
+fde工程师（前沿部署工程师）                    1,984.77 MB   D:\Alex.zhao\fde工程师（前沿部署工程师）
+workbuddy                          1,550.14 MB   D:\Alex.zhao\workbuddy
+Users                              1,370.34 MB   D:\Alex.zhao\Users
+BaiduNetdiskDownload                 775.05 MB   D:\Alex.zhao\BaiduNetdiskDownload
+SSC                                  330.73 MB   D:\Alex.zhao\SSC
+chatGPT                              330.28 MB   D:\Alex.zhao\chatGPT
+新建文件夹                                309.38 MB   D:\Alex.zhao\新建文件夹
+Axure                                173.69 MB   D:\Alex.zhao\Axure
+周报数据                                 124.17 MB   D:\Alex.zhao\周报数据
+GPT项目                                113.57 MB   D:\Alex.zhao\GPT项目
+乖乖                                   106.33 MB   D:\Alex.zhao\乖乖

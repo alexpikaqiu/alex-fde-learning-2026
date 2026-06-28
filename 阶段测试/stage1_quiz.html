@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 1 测试 · W2 末 · 编程底子</title>
+<style>
+  :root { --primary: #4f46e5; --success: #10b981; --danger: #ef4444; --bg: #f5f7fb; --card: #fff; --text: #1f2937; --muted: #6b7280; --border: #e5e7eb; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); padding: 20px; line-height: 1.6; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 24px; border-radius: 12px; margin-bottom: 20px; }
+  .header h1 { font-size: 22px; margin-bottom: 4px; }
+  .header p { font-size: 14px; opacity: 0.9; }
+  .card { background: var(--card); border-radius: 12px; padding: 20px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+  .q-num { color: var(--primary); font-weight: 600; font-size: 13px; }
+  .q-title { font-size: 15px; margin: 4px 0 12px; font-weight: 500; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+  .opt:hover { border-color: var(--primary); background: #f5f3ff; }
+  .opt input { margin-top: 3px; cursor: pointer; }
+  .opt.selected { border-color: var(--primary); background: #eef2ff; }
+  .opt.correct { border-color: var(--success); background: #d1fae5; }
+  .opt.wrong { border-color: var(--danger); background: #fee2e2; }
+  .submit-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 14px; }
+  .submit-btn:hover { background: #4338ca; }
+  .result { background: var(--card); border-radius: 12px; padding: 24px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid var(--border); display: none; }
+  .result h2 { color: var(--primary); margin-bottom: 8px; }
+  .score-big { font-size: 48px; font-weight: 700; color: var(--primary); margin: 14px 0; }
+  .result.pass { color: var(--success); font-weight: 600; }
+  .result.fail { color: var(--danger); font-weight: 600; }
+  .weakness { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 14px; border-radius: 6px; text-align: left; margin-top: 14px; font-size: 14px; }
+  .weakness strong { color: #92400e; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📝 Stage 1 测试 · W2 末</h1>
+    <p>Python · Linux · Git · SQL · LLM API 基础 · 共 20 题 · 80 分通过（≥16 题）</p>
+  </div>
+  <form id="quiz">
+    <div class="card">
+      <div class="q-num">第 1 题 · Python 基础</div>
+      <div class="q-title">下列哪个是 Python 中创建虚拟环境的推荐命令？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q1" value="A">A. python install venv</label>
+        <label class="opt"><input type="radio" name="q1" value="B">B. python -m venv myenv</label>
+        <label class="opt"><input type="radio" name="q1" value="C">C. pip install venv</label>
+        <label class="opt"><input type="radio" name="q1" value="D">D. python create env</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 2 题 · Python 基础</div>
+      <div class="q-title">下列代码的输出是什么？<br><code>x = [1, 2, 3, 4, 5]; print(x[1:3])</code></div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q2" value="A">A. [1, 2, 3]</label>
+        <label class="opt"><input type="radio" name="q2" value="B">B. [2, 3]</label>
+        <label class="opt"><input type="radio" name="q2" value="C">C. [2, 3, 4]</label>
+        <label class="opt"><input type="radio" name="q2" value="D">D. [1, 2]</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 3 题 · Python 类</div>
+      <div class="q-title">Python 中 `__init__` 方法的作用是什么？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q3" value="A">A. 类的析构方法</label>
+        <label class="opt"><input type="radio" name="q3" value="B">B. 类的构造函数，在创建实例时自动调用</label>
+        <label class="opt"><input type="radio" name="q3" value="C">C. 类的静态方法</label>
+        <label class="opt"><input type="radio" name="q3" value="D">D. 私有方法</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 4 题 · Python 文件</div>
+      <div class="q-title">读取文件时，下列哪种方式能自动关闭文件？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q4" value="A">A. f = open('a.txt'); f.read(); f.close()</label>
+        <label class="opt"><input type="radio" name="q4" value="B">B. with open('a.txt') as f: data = f.read()</label>
+        <label class="opt"><input type="radio" name="q4" value="C">C. f = open('a.txt', 'auto_close=True)</label>
+        <label class="opt"><input type="radio" name="q4" value="D">D. read('a.txt')</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 5 题 · Git</div>
+      <div class="q-title">把本地 main 分支推送到 origin 远程，正确命令是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q5" value="A">A. git push origin main</label>
+        <label class="opt"><input type="radio" name="q5" value="B">B. git upload main</label>
+        <label class="opt"><input type="radio" name="q5" value="C">C. git send origin main</label>
+        <label class="opt"><input type="radio" name="q5" value="D">D. git deploy main</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 6 题 · Git</div>
+      <div class="q-title">想撤销最近一次 commit（但保留修改），用什么命令？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q6" value="A">A. git reset --hard HEAD~1</label>
+        <label class="opt"><input type="radio" name="q6" value="B">B. git reset --soft HEAD~1</label>
+        <label class="opt"><input type="radio" name="q6" value="C">C. git revert HEAD</label>
+        <label class="opt"><input type="radio" name="q6" value="D">D. git undo HEAD</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 7 题 · Linux</div>
+      <div class="q-title">在 Linux 中查看当前目录下所有文件（包括隐藏文件）的命令是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q7" value="A">A. ls</label>
+        <label class="opt"><input type="radio" name="q7" value="B">B. ls -a</label>
+        <label class="opt"><input type="radio" name="q7" value="C">C. dir</label>
+        <label class="opt"><input type="radio" name="q7" value="D">D. show all</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 8 题 · Linux</div>
+      <div class="q-title">要从本地把文件上传到远程服务器，正确命令是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q8" value="A">A. ssh user@host file.txt</label>
+        <label class="opt"><input type="radio" name="q8" value="B">B. scp file.txt user@host:/path/</label>
+        <label class="opt"><input type="radio" name="q8" value="C">C. ftp file.txt user@host</label>
+        <label class="opt"><input type="radio" name="q8" value="D">D. curl file.txt user@host</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 9 题 · Linux</div>
+      <div class="q-title">在 Linux 中实时查看日志尾部更新的命令是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q9" value="A">A. cat app.log</label>
+        <label class="opt"><input type="radio" name="q9" value="B">B. tail -f app.log</label>
+        <label class="opt"><input type="radio" name="q9" value="C">C. head app.log</label>
+        <label class="opt"><input type="radio" name="q9" value="D">D. less app.log</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 10 题 · SQL</div>
+      <div class="q-title">查询 users 表中年龄 > 18 的所有用户，正确的 SQL 是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q10" value="A">A. SELECT * FROM users WHERE age > 18</label>
+        <label class="opt"><input type="radio" name="q10" value="B">B. SELECT users WHERE age > 18</label>
+        <label class="opt"><input type="radio" name="q10" value="C">C. GET * FROM users age > 18</label>
+        <label class="opt"><input type="radio" name="q10" value="D">D. FIND users WITH age > 18</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 11 题 · SQL</div>
+      <div class="q-title">内连接（INNER JOIN）的结果是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q11" value="A">A. 两表所有记录</label>
+        <label class="opt"><input type="radio" name="q11" value="B">B. 只返回两表连接键匹配上的记录</label>
+        <label class="opt"><input type="radio" name="q11" value="C">C. 左表所有记录 + 右表匹配</label>
+        <label class="opt"><input type="radio" name="q11" value="D">D. 右表所有记录</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 12 题 · SQL</div>
+      <div class="q-title">统计 orders 表每个用户的订单数，正确的 SQL 是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q12" value="A">A. SELECT user_id, COUNT(*) FROM orders</label>
+        <label class="opt"><input type="radio" name="q12" value="B">B. SELECT user_id, SUM(*) FROM orders GROUP BY user_id</label>
+        <label class="opt"><input type="radio" name="q12" value="C">C. SELECT user_id, COUNT(*) FROM orders GROUP BY user_id</label>
+        <label class="opt"><input type="radio" name="q12" value="D">D. SELECT COUNT(user_id) FROM orders</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 13 题 · LLM API</div>
+      <div class="q-title">调用 OpenAI 兼容 API（如 DeepSeek），正确的 base_url 和请求路径是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q13" value="A">A. POST /v1/chat/completions</label>
+        <label class="opt"><input type="radio" name="q13" value="B">B. GET /v1/chat</label>
+        <label class="opt"><input type="radio" name="q13" value="C">C. POST /v2/completions</label>
+        <label class="opt"><input type="radio" name="q13" value="D">D. POST /generate</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 14 题 · LLM API</div>
+      <div class="q-title">temperature 参数控制的是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q14" value="A">A. 模型推理速度</label>
+        <label class="opt"><input type="radio" name="q14" value="B">B. 输出随机性（越高越发散）</label>
+        <label class="opt"><input type="radio" name="q14" value="C">C. 模型上下文长度</label>
+        <label class="opt"><input type="radio" name="q14" value="D">D. 模型大小</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 15 题 · LLM API</div>
+      <div class="q-title">想让 LLM 输出稳定的 JSON 格式，应该设置？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q15" value="A">A. temperature=0, response_format={"type": "json_object"}</label>
+        <label class="opt"><input type="radio" name="q15" value="B">B. top_p=1.0</label>
+        <label class="opt"><input type="radio" name="q15" value="C">C. max_tokens=100</label>
+        <label class="opt"><input type="radio" name="q15" value="D">D. stream=true</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 16 题 · Prompt</div>
+      <div class="q-title">CRISPE Prompt 框架中，C 代表什么？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q16" value="A">A. Context（背景）</label>
+        <label class="opt"><input type="radio" name="q16" value="B">B. Capacity and Role（能力和角色）</label>
+        <label class="opt"><input type="radio" name="q16" value="C">C. Command（命令）</label>
+        <label class="opt"><input type="radio" name="q16" value="D">D. Constraint（约束）</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 17 题 · Python 异常</div>
+      <div class="q-title">下列 try/except 结构，正确处理所有异常的写法是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q17" value="A">A. try: ... except: ...</label>
+        <label class="opt"><input type="radio" name="q17" value="B">B. try: ... except Exception as e: print(e)</label>
+        <label class="opt"><input type="radio" name="q17" value="C">C. try: ... catch: ...</label>
+        <label class="opt"><input type="radio" name="q17" value="D">D. try: ... finally: ...</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 18 题 · Python 进阶</div>
+      <div class="q-title">装饰器（decorator）本质上是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q18" value="A">A. 一个特殊类</label>
+        <label class="opt"><input type="radio" name="q18" value="B">B. 一个接受函数并返回函数的函数</label>
+        <label class="opt"><input type="radio" name="q18" value="C">C. Python 关键字</label>
+        <label class="opt"><input type="radio" name="q18" value="D">D. 注释语法</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 19 题 · HTTP</div>
+      <div class="q-title">HTTP 状态码 404 表示？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q19" value="A">A. 服务器内部错误</label>
+        <label class="opt"><input type="radio" name="q19" value="B">B. 请求的资源未找到</label>
+        <label class="opt"><input type="radio" name="q19" value="C">C. 未授权</label>
+        <label class="opt"><input type="radio" name="q19" value="D">D. 成功</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 20 题 · LLM 基础</div>
+      <div class="q-title">"上下文窗口（Context Window）"指的是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q20" value="A">A. LLM 一次推理能处理的最大 token 数</label>
+        <label class="opt"><input type="radio" name="q20" value="B">B. GPU 显存大小</label>
+        <label class="opt"><input type="radio" name="q20" value="C">C. LLM 训练数据集大小</label>
+        <label class="opt"><input type="radio" name="q20" value="D">D. API 调用次数</label>
+      </div>
+    </div>
+    <button type="button" class="submit-btn" onclick="submitQuiz()">提交答卷</button>
+  </form>
+  <div class="result" id="result"></div>
+</div>
+<script>
+const answers = {q1:'B', q2:'B', q3:'B', q4:'B', q5:'A', q6:'B', q7:'B', q8:'B', q9:'B', q10:'A', q11:'B', q12:'C', q13:'A', q14:'B', q15:'A', q16:'B', q17:'B', q18:'B', q19:'B', q20:'A'};
+const topics = {q1:'Python venv', q2:'Python 切片', q3:'Python 类', q4:'Python 文件 IO', q5:'Git push', q6:'Git reset', q7:'Linux ls', q8:'Linux scp', q9:'Linux tail', q10:'SQL WHERE', q11:'SQL JOIN', q12:'SQL GROUP BY', q13:'LLM API', q14:'temperature', q15:'JSON Mode', q16:'CRISPE', q17:'异常处理', q18:'装饰器', q19:'HTTP 404', q20:'上下文窗口'};
+function submitQuiz() {
+  let score = 0;
+  const wrong = [];
+  for (let i = 1; i <= 20; i++) {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const correct = answers[`q${i}`];
+    const opts = document.querySelectorAll(`input[name="q${i}"]`);
+    opts.forEach(o => {
+      const lab = o.parentElement;
+      if (o.value === correct) lab.classList.add('correct');
+      if (sel && o === sel && o.value !== correct) { lab.classList.add('wrong'); wrong.push(topics[`q${i}`]); }
+    });
+    if (sel && sel.value === correct) score++;
+  }
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+  const pct = score * 5;
+  const pass = score >= 16;
+  result.innerHTML = `
+    <h2>${pass ? '🎉 恭喜通过！' : '⚠️ 差一点点'}</h2>
+    <div class="score-big">${score}/20</div>
+    <div class="${pass ? 'pass' : 'fail'}">${pass ? `✓ 80 分通过线已过 (${pct}%)` : `未达 80 分 (${pct}%)，需要 ≥16 题`}</div>
+    ${wrong.length > 0 ? `<div class="weakness"><strong>📌 薄弱知识点：</strong><br>${wrong.map(w => '· ' + w).join('<br>')}<br><br>👉 建议回到 <code>01_学习路线总览.md</code> W1-W2 章节针对性补强</div>` : '<div class="weakness" style="background:#d1fae5;border-color:#10b981;color:#065f46;"><strong>🏆 全对！</strong>W1-W2 编程底子扎实，可以放心进入 W3 LLM 理论。</div>'}
+    <button class="submit-btn" onclick="location.reload()" style="margin-top:14px;">重新测试</button>
+  `;
+  result.scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('input[type=radio]').forEach(r => r.disabled = true);
+}
+</script>
+</body>
+</html>

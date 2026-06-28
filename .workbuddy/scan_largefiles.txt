@@ -1,0 +1,31 @@
+﻿===== 大文件 Top 30 (>100MB，按大小排序) =====
+  1,197.92 MB | 2024-10-07 | C:\Users\WS\AppData\Roaming\DingTalk\log\cef_debug.log.2024-09-24
+    695.47 MB | 2026-04-25 | C:\Users\WS\AppData\Local\JianyingPro\Apps\10.5.0.13988\onnxruntime_providers_cuda.dll
+    640.16 MB | 2026-03-05 | C:\Users\WS\AppData\Roaming\baidu\BaiduNetdisk\AutoUpdate\Download\MainApp\fullpackage_827101.cab
+    626.17 MB | 2026-01-06 | C:\Users\WS\AppData\Roaming\baidu\BaiduNetdisk\AutoUpdate\Download\MainApp\fullpackage_816101.cab
+    626.16 MB | 2025-12-30 | C:\Users\WS\AppData\Roaming\baidu\BaiduNetdisk\AutoUpdate\Download\MainApp\fullpackage_815103.cab
+    463.21 MB | 2026-06-13 | C:\Users\WS\AppData\Local\@genieworkbuddy-desktop-updater\installer.exe
+    463.21 MB | 2026-06-13 | C:\Users\WS\AppData\Local\Temp\workbuddy-update-x64\WorkBuddy-Setup-5.0.5.30547054.exe
+    445.84 MB | 2026-04-25 | C:\Users\WS\AppData\Local\Temp\360UnPackTmp64\chrome.7z
+    403.24 MB | 2023-06-28 | C:\Users\WS\Downloads\WeCom_4.1.6.6017.exe
+    374.51 MB | 2026-03-07 | C:\Users\WS\AppData\Local\Temp\E8A3ACED31484F81AA0BEA51EB99AA07\NewCabinet\OneDriveSetupV2CabCompress\updatedCabV2.CAB
+    372.57 MB | 2025-12-02 | C:\Users\WS\AppData\Local\Temp\sgrepairbackup\installbak.exe
+    369.88 MB | 2026-02-04 | C:\Users\WS\AppData\Local\Temp\FE31788AC6D742658AB5BAD37158B129\NewCabinet\OneDriveSetupV2CabCompress\updatedCabV2.CAB
+    368.20 MB | 2026-01-25 | C:\Users\WS\AppData\Local\Temp\DE60F2FA9DB8411AB843AF7914CD84F5\NewCabinet\OneDriveSetupV2CabCompress\updatedCabV2.CAB
+    344.65 MB | 2025-10-31 | C:\Users\WS\AppData\Local\Temp\CECC587AF0AA4C6B9A58E3F8D5A77755\NewCabinet\OneDriveSetupV2CabCompress\updatedCabV2.CAB
+    343.84 MB | 2025-10-26 | C:\Users\WS\AppData\Local\Temp\6F9E7EAFEFCB4C92AADFDD3058FAD842\NewCabinet\OneDriveSetupV2CabCompress\updatedCabV2.CAB
+    330.57 MB | 2024-09-14 | C:\Users\WS\AppData\Local\Temp\SupportAssist\SA_Consumer.msp
+    315.30 MB | 2023-03-27 | C:\Users\WS\Desktop\Win10_Win11_PDF\Win10_Win11_PDF\AcrobatDCx64Upd2300120064.msp
+    259.21 MB | 2023-03-27 | C:\Users\WS\Desktop\Adobe+Acrobat+Pro+DC+2022\Adobe Acrobat Pro DC 2022.001.20117 x64\products\APRO\AcrobatProfessional22.0-mul\AcrobatDCx64Upd2200120117.msp
+    253.51 MB | 2026-06-15 | C:\Users\WS\AppData\Roaming\360huabao\user_data\chromeshell\Default\Cache\Cache_Data\data_3
+    240.51 MB | 2026-06-13 | C:\Users\WS\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\AC\INetCache\JRTW1ZK3\ffmpeg-8.1.1-full_build[1].zip
+    240.51 MB | 2026-06-13 | C:\Users\WS\AppData\Local\Temp\WinGet\Gyan.FFmpeg.8.1.1\ffmpeg-8.1.1-full_build.zip
+    238.98 MB | 2026-03-24 | C:\Users\WS\AppData\Roaming\Tencent\WXWork\upgrade\WXWork.exe
+    231.08 MB | 2026-03-07 | C:\Users\WS\AppData\Roaming\Tencent\WXWork\upgrade\5.0.7.6005\updated_web\libcef.dll
+    230.30 MB | 2026-04-25 | C:\Users\WS\AppData\Local\JianyingPro\Apps\10.5.0.13988\VECreator.dll
+    227.53 MB | 2026-04-02 | C:\Users\WS\AppData\Roaming\360se6\Application\16.1.2611.64\chrome.dll
+    224.00 MB | 2024-10-14 | C:\Users\WS\AppData\Roaming\Tencent\WeMeet\Global\Data\DynamicResourcePackage\a33d8284f4b88b8c8fd84052c6f3153e.zip
+    218.31 MB | 2026-05-04 | C:\Users\WS\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin\ffplay.exe
+    216.86 MB | 2026-05-04 | C:\Users\WS\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin\ffmpeg.exe
+    216.67 MB | 2026-05-04 | C:\Users\WS\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin\ffprobe.exe
+    208.02 MB | 2026-06-12 | C:\Users\WS\AppData\Local\Programs\Microsoft VS Code\Code.exe

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 3 测试 · W6 末 · 部署 + API</title>
+<style>
+  :root { --primary: #ec4899; --success: #10b981; --danger: #ef4444; --bg: #f5f7fb; --card: #fff; --text: #1f2937; --muted: #6b7280; --border: #e5e7eb; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); padding: 20px; line-height: 1.6; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #ec4899, #f43f5e); color: white; padding: 24px; border-radius: 12px; margin-bottom: 20px; }
+  .header h1 { font-size: 22px; margin-bottom: 4px; }
+  .header p { font-size: 14px; opacity: 0.9; }
+  .card { background: var(--card); border-radius: 12px; padding: 20px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+  .q-num { color: var(--primary); font-weight: 600; font-size: 13px; }
+  .q-title { font-size: 15px; margin: 4px 0 12px; font-weight: 500; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+  .opt:hover { border-color: var(--primary); background: #fdf2f8; }
+  .opt input { margin-top: 3px; cursor: pointer; }
+  .opt.correct { border-color: var(--success); background: #d1fae5; }
+  .opt.wrong { border-color: var(--danger); background: #fee2e2; }
+  .submit-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 14px; }
+  .result { background: var(--card); border-radius: 12px; padding: 24px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid var(--border); display: none; }
+  .result h2 { color: var(--primary); margin-bottom: 8px; }
+  .score-big { font-size: 48px; font-weight: 700; color: var(--primary); margin: 14px 0; }
+  .result.pass { color: var(--success); font-weight: 600; }
+  .result.fail { color: var(--danger); font-weight: 600; }
+  .weakness { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 14px; border-radius: 6px; text-align: left; margin-top: 14px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📝 Stage 3 测试 · W6 末</h1>
+    <p>FastAPI · Docker · vLLM · 云部署 · 共 20 题 · 80 分通过（≥16 题）</p>
+  </div>
+  <form id="quiz">
+    <div class="card">
+      <div class="q-num">第 1 题 · FastAPI</div>
+      <div class="q-title">FastAPI 框架基于哪个 Python 库？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q1" value="A">A. Flask</label>
+        <label class="opt"><input type="radio" name="q1" value="B">B. Starlette + Pydantic</label>
+        <label class="opt"><input type="radio" name="q1" value="C">C. Django</label>
+        <label class="opt"><input type="radio" name="q1" value="D">D. Tornado</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 2 题 · FastAPI</div>
+      <div class="q-title">FastAPI 中用 @app.get("/items/{item_id}") 装饰器，item_id 的类型注解会影响？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q2" value="A">A. 自动参数校验 + OpenAPI 文档生成</label>
+        <label class="opt"><input type="radio" name="q2" value="B">B. 路由匹配速度</label>
+        <label class="opt"><input type="radio" name="q2" value="C">C. 加密方式</label>
+        <label class="opt"><input type="radio" name="q2" value="D">D. 没影响</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 3 题 · FastAPI</div>
+      <div class="q-title">FastAPI 中实现流式输出（打字机效果），应使用？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q3" value="A">A. JSONResponse</label>
+        <label class="opt"><input type="radio" name="q3" value="B">B. StreamingResponse</label>
+        <label class="opt"><input type="radio" name="q3" value="C">C. HTMLResponse</label>
+        <label class="opt"><input type="radio" name="q3" value="D">D. FileResponse</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 4 题 · FastAPI</div>
+      <div class="q-title">FastAPI 自动生成的 API 文档默认访问路径是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q4" value="A">A. /docs（Swagger UI）和 /redoc</label>
+        <label class="opt"><input type="radio" name="q4" value="B">B. /api-docs</label>
+        <label class="opt"><input type="radio" name="q4" value="C">C. /help</label>
+        <label class="opt"><input type="radio" name="q4" value="D">D. /openapi</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 5 题 · Docker</div>
+      <div class="q-title">Docker 镜像和容器的区别？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q5" value="A">A. 镜像是模板，容器是运行实例</label>
+        <label class="opt"><input type="radio" name="q5" value="B">B. 一样</label>
+        <label class="opt"><input type="radio" name="q5" value="C">C. 容器是模板，镜像是运行实例</label>
+        <label class="opt"><input type="radio" name="q5" value="D">D. 都是虚拟机</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 6 题 · Docker</div>
+      <div class="q-title">Dockerfile 中 FROM python:3.11-slim 的作用是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q6" value="A">A. 指定基础镜像</label>
+        <label class="opt"><input type="radio" name="q6" value="B">B. 安装 Python</label>
+        <label class="opt"><input type="radio" name="q6" value="C">C. 设置工作目录</label>
+        <label class="opt"><input type="radio" name="q6" value="D">D. 暴露端口</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 7 题 · Docker</div>
+      <div class="q-title">docker run -p 8000:80 image 的含义是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q7" value="A">A. 把容器的 8000 端口映射到宿主机的 80 端口</label>
+        <label class="opt"><input type="radio" name="q7" value="B">B. 把宿主机的 8000 端口映射到容器的 80 端口</label>
+        <label class="opt"><input type="radio" name="q7" value="C">C. 同时开 8000 和 80</label>
+        <label class="opt"><input type="radio" name="q7" value="D">D. 设置环境变量</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 8 题 · Docker</div>
+      <div class="q-title">docker-compose 主要解决什么问题？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q8" value="A">A. 单个容器管理</label>
+        <label class="opt"><input type="radio" name="q8" value="B">B. 多容器编排（一键启动多个服务）</label>
+        <label class="opt"><input type="radio" name="q8" value="C">C. 编译代码</label>
+        <label class="opt"><input type="radio" name="q8" value="D">D. 部署到 K8s</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 9 题 · vLLM</div>
+      <div class="q-title">vLLM 的核心优化技术是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q9" value="A">A. 模型量化</label>
+        <label class="opt"><input type="radio" name="q9" value="B">B. PagedAttention（显存分页管理）</label>
+        <label class="opt"><input type="radio" name="q9" value="C">C. 多卡训练</label>
+        <label class="opt"><input type="radio" name="q9" value="D">D. 模型蒸馏</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 10 题 · vLLM</div>
+      <div class="q-title">启动 vLLM 服务的正确命令是？（假设模型路径是 /data/qwen）</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q10" value="A">A. vllm serve /data/qwen</label>
+        <label class="opt"><input type="radio" name="q10" value="B">B. python -m vllm /data/qwen</label>
+        <label class="opt"><input type="radio" name="q10" value="C">C. vllm start /data/qwen</label>
+        <label class="opt"><input type="radio" name="q10" value="D">D. serve /data/qwen</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 11 题 · vLLM</div>
+      <div class="q-title">vLLM 启动后，默认对外暴露的 API 兼容哪种协议？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q11" value="A">A. OpenAI 兼容协议（/v1/chat/completions）</label>
+        <label class="opt"><input type="radio" name="q11" value="B">B. 自研私有协议</label>
+        <label class="opt"><input type="radio" name="q11" value="C">C. gRPC</label>
+        <label class="opt"><input type="radio" name="q11" value="D">D. SOAP</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 12 题 · Ollama</div>
+      <div class="q-title">Ollama 相比 vLLM 的最大优势是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q12" value="A">A. 极简上手（一条命令跑模型）</label>
+        <label class="opt"><input type="radio" name="q12" value="B">B. 性能最强</label>
+        <label class="opt"><input type="radio" name="q12" value="C">C. 支持多卡</label>
+        <label class="opt"><input type="radio" name="q12" value="D">D. 免费商用</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 13 题 · 云服务器</div>
+      <div class="q-title">在云服务器上部署 LLM 服务，最关键的硬件是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q13" value="A">A. 大内存（≥模型大小）</label>
+        <label class="opt"><input type="radio" name="q13" value="B">B. 高速 SSD</label>
+        <label class="opt"><input type="radio" name="q13" value="C">C. 多核 CPU</label>
+        <label class="opt"><input type="radio" name="q13" value="D">D. GPU（推理速度提升 10-100x）</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 14 题 · 云服务器</div>
+      <div class="q-title">云服务器的"安全组"作用是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q14" value="A">A. 防火墙规则（控制端口出入站）</label>
+        <label class="opt"><input type="radio" name="q14" value="B">B. 镜像选择</label>
+        <label class="opt"><input type="radio" name="q14" value="C">C. 计费设置</label>
+        <label class="opt"><input type="radio" name="q14" value="D">D. 用户管理</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 15 题 · 部署</div>
+      <div class="q-title">"私有化部署"指的是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q15" value="A">A. 用开源框架部署</label>
+        <label class="opt"><input type="radio" name="q15" value="B">B. 在客户自己的服务器/内网部署（数据不出域）</label>
+        <label class="opt"><input type="radio" name="q15" value="C">B. 用个人电脑部署</label>
+        <label class="opt"><input type="radio" name="q15" value="D">D. 在公网部署</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 16 题 · 部署</div>
+      <div class="q-title">FDE 把模型部署到客户环境，最重要的非技术考虑是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q16" value="A">A. 模型最新</label>
+        <label class="opt"><input type="radio" name="q16" value="B">B. 数据安全与合规（数据不出域）</label>
+        <label class="opt"><input type="radio" name="q16" value="C">C. UI 漂亮</label>
+        <label class="opt"><input type="radio" name="q16" value="D">D. 多语言</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 17 题 · 性能</div>
+      <div class="q-title">LLM 推理性能指标中，QPS 指的是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q17" value="A">A. Queries Per Second（每秒请求数）</label>
+        <label class="opt"><input type="radio" name="q17" value="B">B. Quality Per Sample</label>
+        <label class="opt"><input type="radio" name="q17" value="C">C. Quick Processing Score</label>
+        <label class="opt"><input type="radio" name="q17" value="D">D. Queue Position Size</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 18 题 · 性能</div>
+      <div class="q-title">"首 token 延迟（TTFT）" 衡量的是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q18" value="A">A. 模型总推理时间</label>
+        <label class="opt"><input type="radio" name="q18" value="B">B. 用户发出请求到收到第一个 token 的时间</label>
+        <label class="opt"><input type="radio" name="q18" value="C">C. 加载模型的时间</label>
+        <label class="opt"><input type="radio" name="q18" value="D">D. GPU 启动时间</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 19 题 · 部署</div>
+      <div class="q-title">为什么 FDE 经常用 .env 文件管理配置？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q19" value="A">A. 性能更好</label>
+        <label class="opt"><input type="radio" name="q19" value="B">B. 把密钥、URL 等敏感配置与代码分离，方便多环境切换</label>
+        <label class="opt"><input type="radio" name="q19" value="C">B. 编译需要</label>
+        <label class="opt"><input type="radio" name="q19" value="D">D. 必须用</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 20 题 · 部署</div>
+      <div class="q-title">docker-compose down 和 docker-compose stop 的区别？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q20" value="A">A. 一样</label>
+        <label class="opt"><input type="radio" name="q20" value="B">B. down 停止并删除容器/网络；stop 仅停止容器</label>
+        <label class="opt"><input type="radio" name="q20" value="C">C. stop 还会删镜像</label>
+        <label class="opt"><input type="radio" name="q20" value="D">D. down 用于生产，stop 用于开发</label>
+      </div>
+    </div>
+    <button type="button" class="submit-btn" onclick="submitQuiz()">提交答卷</button>
+  </form>
+  <div class="result" id="result"></div>
+</div>
+<script>
+const answers = {q1:'B', q2:'A', q3:'B', q4:'A', q5:'A', q6:'A', q7:'B', q8:'B', q9:'B', q10:'A', q11:'A', q12:'A', q13:'D', q14:'A', q15:'B', q16:'B', q17:'A', q18:'B', q19:'B', q20:'B'};
+const topics = {q1:'FastAPI 底层', q2:'类型注解', q3:'StreamingResponse', q4:'Swagger UI', q5:'镜像 vs 容器', q6:'Dockerfile FROM', q7:'-p 端口映射', q8:'docker-compose', q9:'PagedAttention', q10:'vllm serve', q11:'OpenAI 兼容', q12:'Ollama 优势', q13:'GPU 关键', q14:'安全组', q15:'私有化部署', q16:'数据安全', q17:'QPS', q18:'TTFT', q19:'.env', q20:'down vs stop'};
+function submitQuiz() {
+  let score = 0;
+  const wrong = [];
+  for (let i = 1; i <= 20; i++) {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const correct = answers[`q${i}`];
+    const opts = document.querySelectorAll(`input[name="q${i}"]`);
+    opts.forEach(o => {
+      const lab = o.parentElement;
+      if (o.value === correct) lab.classList.add('correct');
+      if (sel && o === sel && o.value !== correct) { lab.classList.add('wrong'); wrong.push(topics[`q${i}`]); }
+    });
+    if (sel && sel.value === correct) score++;
+  }
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+  const pct = score * 5;
+  const pass = score >= 16;
+  result.innerHTML = `
+    <h2>${pass ? '🎉 恭喜通过！' : '⚠️ 差一点点'}</h2>
+    <div class="score-big">${score}/20</div>
+    <div class="${pass ? 'pass' : 'fail'}">${pass ? `✓ 80 分通过线已过 (${pct}%)` : `未达 80 分 (${pct}%)，需要 ≥16 题`}</div>
+    ${wrong.length > 0 ? `<div class="weakness"><strong>📌 薄弱知识点：</strong><br>${wrong.map(w => '· ' + w).join('<br>')}<br><br>👉 回到 W5-W6 任务针对性补强</div>` : '<div class="weakness" style="background:#d1fae5;border-color:#10b981;color:#065f46;"><strong>🏆 全对！</strong>部署能力扎实，进入 W7 求职阶段。</div>'}
+    <button class="submit-btn" onclick="location.reload()" style="margin-top:14px;">重新测试</button>
+  `;
+  result.scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('input[type=radio]').forEach(r => r.disabled = true);
+}
+</script>
+</body>
+</html>

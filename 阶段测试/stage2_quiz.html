@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 2 测试 · W4 末 · LLM + RAG + Agent</title>
+<style>
+  :root { --primary: #7c3aed; --success: #10b981; --danger: #ef4444; --bg: #f5f7fb; --card: #fff; --text: #1f2937; --muted: #6b7280; --border: #e5e7eb; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); padding: 20px; line-height: 1.6; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #7c3aed, #c026d3); color: white; padding: 24px; border-radius: 12px; margin-bottom: 20px; }
+  .header h1 { font-size: 22px; margin-bottom: 4px; }
+  .header p { font-size: 14px; opacity: 0.9; }
+  .card { background: var(--card); border-radius: 12px; padding: 20px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+  .q-num { color: var(--primary); font-weight: 600; font-size: 13px; }
+  .q-title { font-size: 15px; margin: 4px 0 12px; font-weight: 500; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+  .opt:hover { border-color: var(--primary); background: #faf5ff; }
+  .opt input { margin-top: 3px; cursor: pointer; }
+  .opt.correct { border-color: var(--success); background: #d1fae5; }
+  .opt.wrong { border-color: var(--danger); background: #fee2e2; }
+  .submit-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 14px; }
+  .result { background: var(--card); border-radius: 12px; padding: 24px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid var(--border); display: none; }
+  .result h2 { color: var(--primary); margin-bottom: 8px; }
+  .score-big { font-size: 48px; font-weight: 700; color: var(--primary); margin: 14px 0; }
+  .result.pass { color: var(--success); font-weight: 600; }
+  .result.fail { color: var(--danger); font-weight: 600; }
+  .weakness { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 14px; border-radius: 6px; text-align: left; margin-top: 14px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📝 Stage 2 测试 · W4 末</h1>
+    <p>Transformer · Embedding · RAG · Agent · LangChain · 共 20 题 · 80 分通过（≥16 题）</p>
+  </div>
+  <form id="quiz">
+    <div class="card">
+      <div class="q-num">第 1 题 · Transformer</div>
+      <div class="q-title">Self-Attention 中，Q、K、V 分别代表什么？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q1" value="A">A. Query、Key、Value（查询、键、值）</label>
+        <label class="opt"><input type="radio" name="q1" value="B">B. Quick、Kind、Valid</label>
+        <label class="opt"><input type="radio" name="q1" value="C">C. Quota、Kernel、Vector</label>
+        <label class="opt"><input type="radio" name="q1" value="D">D. Quality、Knowledge、Volume</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 2 题 · Transformer</div>
+      <div class="q-title">Self-Attention 公式中，除以 √d_k 是为了？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q2" value="A">A. 加快计算</label>
+        <label class="opt"><input type="radio" name="q2" value="B">B. 防止点积过大导致 softmax 梯度消失</label>
+        <label class="opt"><input type="radio" name="q2" value="C">C. 减少显存</label>
+        <label class="opt"><input type="radio" name="q2" value="D">D. 让结果归一化到 0-1</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 3 题 · LLM 基础</div>
+      <div class="q-title">"Token" 在 LLM 中是什么？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q3" value="A">A. 一个汉字</label>
+        <label class="opt"><input type="radio" name="q3" value="B">B. 模型处理文本的最小单位（可能是字、词或子词）</label>
+        <label class="opt"><input type="radio" name="q3" value="C">C. 一段完整的句子</label>
+        <label class="opt"><input type="radio" name="q3" value="D">D. 一个 API 请求</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 4 题 · LLM 推理</div>
+      <div class="q-title">"Top-p (nucleus sampling)" 的作用是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q4" value="A">A. 从概率最高的 p 比例 token 中采样</label>
+        <label class="opt"><input type="radio" name="q4" value="B">B. 取概率最高的 p 个 token</label>
+        <label class="opt"><input type="radio" name="q4" value="C">C. 限制最大输出长度</label>
+        <label class="opt"><input type="radio" name="q4" value="D">D. 控制模型大小</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 5 题 · Prompt</div>
+      <div class="q-title">Few-shot Prompting 指的是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q5" value="A">A. 让模型只输出少量文字</label>
+        <label class="opt"><input type="radio" name="q5" value="B">B. 在 prompt 中给出几个示例帮助模型理解任务</label>
+        <label class="opt"><input type="radio" name="q5" value="C">C. 训练一个小型模型</label>
+        <label class="opt"><input type="radio" name="q5" value="D">D. 调用几次 API</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 6 题 · Embedding</div>
+      <div class="q-title">Embedding 是什么？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q6" value="A">A. 把文字变成数字（向量）表示</label>
+        <label class="opt"><input type="radio" name="q6" value="B">B. 把图片转文字</label>
+        <label class="opt"><input type="radio" name="q6" value="C">C. LLM 的训练方法</label>
+        <label class="opt"><input type="radio" name="q6" value="D">D. 一种数据库</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 7 题 · Embedding</div>
+      <div class="q-title">两个句子的 Embedding 向量用什么指标衡量相似度？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q7" value="A">A. 欧氏距离</label>
+        <label class="opt"><input type="radio" name="q7" value="B">B. 余弦相似度（cosine similarity）</label>
+        <label class="opt"><input type="radio" name="q7" value="C">C. 曼哈顿距离</label>
+        <label class="opt"><input type="radio" name="q7" value="D">D. 汉明距离</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 8 题 · RAG</div>
+      <div class="q-title">RAG 的全称是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q8" value="A">A. Retrieval-Augmented Generation（检索增强生成）</label>
+        <label class="opt"><input type="radio" name="q8" value="B">B. Real AI Generator</label>
+        <label class="opt"><input type="radio" name="q8" value="C">C. Random Access Graph</label>
+        <label class="opt"><input type="radio" name="q8" value="D">D. Reinforcement AI GPT</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 9 题 · RAG</div>
+      <div class="q-title">RAG 主要解决 LLM 的哪个问题？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q9" value="A">A. 推理速度慢</label>
+        <label class="opt"><input type="radio" name="q9" value="B">B. 幻觉、知识过时、缺乏私域知识</label>
+        <label class="opt"><input type="radio" name="q9" value="C">C. GPU 占用大</label>
+        <label class="opt"><input type="radio" name="q9" value="D">D. 中文支持差</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 10 题 · RAG</div>
+      <div class="q-title">RAG 流程中，文档切分（Chunking）的作用是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q10" value="A">A. 加快训练</label>
+        <label class="opt"><input type="radio" name="q10" value="B">B. 把长文档切成适合检索的小块（避免超上下文窗口）</label>
+        <label class="opt"><input type="radio" name="q10" value="C">C. 增加向量维度</label>
+        <label class="opt"><input type="radio" name="q10" value="D">D. 提高 GPU 利用率</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 11 题 · Agent</div>
+      <div class="q-title">Agent 区别于普通 LLM 调用的核心能力是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q11" value="A">A. 更快的速度</label>
+        <label class="opt"><input type="radio" name="q11" value="B">B. 自主规划 + 调用工具 + 多步推理</label>
+        <label class="opt"><input type="radio" name="q11" value="C">C. 更便宜</label>
+        <label class="opt"><input type="radio" name="q11" value="D">D. 中文更好</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 12 题 · Agent</div>
+      <div class="q-title">ReAct 框架中的 ReAct 是哪两个词的缩写？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q12" value="A">A. Reasoning + Acting</label>
+        <label class="opt"><input type="radio" name="q12" value="B">B. Reaction + Action</label>
+        <label class="opt"><input type="radio" name="q12" value="C">C. Real + Active</label>
+        <label class="opt"><input type="radio" name="q12" value="D">D. Read + Accept</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 13 题 · Agent</div>
+      <div class="q-title">Function Calling 的作用是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q13" value="A">A. 让 LLM 调用 GPU</label>
+        <label class="opt"><input type="radio" name="q13" value="B">B. 让 LLM 按结构化格式输出要调用的外部函数及参数</label>
+        <label class="opt"><input type="radio" name="q13" value="C">C. 让 LLM 训练新模型</label>
+        <label class="opt"><input type="radio" name="q13" value="D">D. 让 LLM 直接执行代码</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 14 题 · LangChain</div>
+      <div class="q-title">LangChain 的核心组件不包括？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q14" value="A">A. Models（模型封装）</label>
+        <label class="opt"><input type="radio" name="q14" value="B">B. Prompts（提示词模板）</label>
+        <label class="opt"><input type="radio" name="q14" value="C">C. Chains（链）</label>
+        <label class="opt"><input type="radio" name="q14" value="D">D. Compilers（编译器）</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 15 题 · LangChain</div>
+      <div class="q-title">LangChain 中 Retriever 的作用是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q15" value="A">A. 调用 LLM</label>
+        <label class="opt"><input type="radio" name="q15" value="B">B. 从向量库中检索相关文档</label>
+        <label class="opt"><input type="radio" name="q15" value="C">C. 切分文档</label>
+        <label class="opt"><input type="radio" name="q15" value="D">D. 训练 Embedding 模型</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 16 题 · 向量库</div>
+      <div class="q-title">常见向量数据库不包括？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q16" value="A">A. ChromaDB</label>
+        <label class="opt"><input type="radio" name="q16" value="B">B. Milvus</label>
+        <label class="opt"><input type="radio" name="q16" value="C">C. MySQL</label>
+        <label class="opt"><input type="radio" name="q16" value="D">D. Qdrant</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 17 题 · 项目实操</div>
+      <div class="q-title">智能客服 RAG 机器人最关键的文档预处理步骤是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q17" value="A">A. 文档清洗（去噪、去格式） + 合理切分</label>
+        <label class="opt"><input type="radio" name="q17" value="B">B. 把所有文档拼成一个超长 string</label>
+        <label class="opt"><input type="radio" name="q17" value="C">C. 用最大模型</label>
+        <label class="opt"><input type="radio" name="q17" value="D">D. 把文档转成图片</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 18 题 · LLM 局限</div>
+      <div class="q-title">"幻觉（Hallucination）" 指的是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q18" value="A">A. 模型生成的看似合理但实际是编造的内容</label>
+        <label class="opt"><input type="radio" name="q18" value="B">B. 模型崩溃</label>
+        <label class="opt"><input type="radio" name="q18" value="C">C. 模型过热</label>
+        <label class="opt"><input type="radio" name="q18" value="D">D. 模型输出乱码</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 19 题 · 流式输出</div>
+      <div class="q-title">ChatGPT 那种"打字机"效果是怎么实现的？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q19" value="A">A. 等模型全部生成完再切分</label>
+        <label class="opt"><input type="radio" name="q19" value="B">B. Server-Sent Events (SSE) 流式输出</label>
+        <label class="opt"><input type="radio" name="q19" value="C">C. 用了更快的 GPU</label>
+        <label class="opt"><input type="radio" name="q19" value="D">D. 用了更小的模型</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 20 题 · 业务</div>
+      <div class="q-title">FDE 落地 RAG 项目时，评估效果的常用指标不包括？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q20" value="A">A. 答案相关性（Answer Relevancy）</label>
+        <label class="opt"><input type="radio" name="q20" value="B">B. 上下文召回率（Context Recall）</label>
+        <label class="opt"><input type="radio" name="q20" value="C">C. 忠实度（Faithfulness，是否编造）</label>
+        <label class="opt"><input type="radio" name="q20" value="D">D. 模型参数量</label>
+      </div>
+    </div>
+    <button type="button" class="submit-btn" onclick="submitQuiz()">提交答卷</button>
+  </form>
+  <div class="result" id="result"></div>
+</div>
+<script>
+const answers = {q1:'A', q2:'B', q3:'B', q4:'A', q5:'B', q6:'A', q7:'B', q8:'A', q9:'B', q10:'B', q11:'B', q12:'A', q13:'B', q14:'D', q15:'B', q16:'C', q17:'A', q18:'A', q19:'B', q20:'D'};
+const topics = {q1:'QKV', q2:'Attention 缩放', q3:'Token', q4:'Top-p', q5:'Few-shot', q6:'Embedding 概念', q7:'余弦相似度', q8:'RAG 全称', q9:'RAG 价值', q10:'Chunking', q11:'Agent 能力', q12:'ReAct', q13:'Function Calling', q14:'LangChain 组件', q15:'Retriever', q16:'向量库', q17:'文档预处理', q18:'幻觉', q19:'SSE', q20:'RAG 评估'};
+function submitQuiz() {
+  let score = 0;
+  const wrong = [];
+  for (let i = 1; i <= 20; i++) {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const correct = answers[`q${i}`];
+    const opts = document.querySelectorAll(`input[name="q${i}"]`);
+    opts.forEach(o => {
+      const lab = o.parentElement;
+      if (o.value === correct) lab.classList.add('correct');
+      if (sel && o === sel && o.value !== correct) { lab.classList.add('wrong'); wrong.push(topics[`q${i}`]); }
+    });
+    if (sel && sel.value === correct) score++;
+  }
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+  const pct = score * 5;
+  const pass = score >= 16;
+  result.innerHTML = `
+    <h2>${pass ? '🎉 恭喜通过！' : '⚠️ 差一点点'}</h2>
+    <div class="score-big">${score}/20</div>
+    <div class="${pass ? 'pass' : 'fail'}">${pass ? `✓ 80 分通过线已过 (${pct}%)` : `未达 80 分 (${pct}%)，需要 ≥16 题`}</div>
+    ${wrong.length > 0 ? `<div class="weakness"><strong>📌 薄弱知识点：</strong><br>${wrong.map(w => '· ' + w).join('<br>')}<br><br>👉 回到 W3-W4 任务针对性补强</div>` : '<div class="weakness" style="background:#d1fae5;border-color:#10b981;color:#065f46;"><strong>🏆 全对！</strong>LLM 理论与 RAG/Agent 扎实，进入 W5 部署阶段。</div>'}
+    <button class="submit-btn" onclick="location.reload()" style="margin-top:14px;">重新测试</button>
+  `;
+  result.scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('input[type=radio]').forEach(r => r.disabled = true);
+}
+</script>
+</body>
+</html>

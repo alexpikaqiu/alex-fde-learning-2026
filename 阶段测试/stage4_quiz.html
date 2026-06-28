@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 4 测试 · W8 末 · 综合 + 面试</title>
+<style>
+  :root { --primary: #f59e0b; --success: #10b981; --danger: #ef4444; --bg: #f5f7fb; --card: #fff; --text: #1f2937; --muted: #6b7280; --border: #e5e7eb; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); padding: 20px; line-height: 1.6; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #f59e0b, #ef4444); color: white; padding: 24px; border-radius: 12px; margin-bottom: 20px; }
+  .header h1 { font-size: 22px; margin-bottom: 4px; }
+  .header p { font-size: 14px; opacity: 0.9; }
+  .card { background: var(--card); border-radius: 12px; padding: 20px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+  .q-num { color: var(--primary); font-weight: 600; font-size: 13px; }
+  .q-title { font-size: 15px; margin: 4px 0 12px; font-weight: 500; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+  .opt:hover { border-color: var(--primary); background: #fffbeb; }
+  .opt input { margin-top: 3px; cursor: pointer; }
+  .opt.correct { border-color: var(--success); background: #d1fae5; }
+  .opt.wrong { border-color: var(--danger); background: #fee2e2; }
+  .submit-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 14px; }
+  .result { background: var(--card); border-radius: 12px; padding: 24px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid var(--border); display: none; }
+  .result h2 { color: var(--primary); margin-bottom: 8px; }
+  .score-big { font-size: 48px; font-weight: 700; color: var(--primary); margin: 14px 0; }
+  .result.pass { color: var(--success); font-weight: 600; }
+  .result.fail { color: var(--danger); font-weight: 600; }
+  .weakness { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 14px; border-radius: 6px; text-align: left; margin-top: 14px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📝 Stage 4 测试 · W8 末</h1>
+    <p>综合能力 + 简历 + 作品集 + 面试高频题 · 20 题 · 80 分通过（≥16 题）</p>
+  </div>
+  <form id="quiz">
+    <div class="card">
+      <div class="q-num">第 1 题 · FDE 定位</div>
+      <div class="q-title">FDE 的全称是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q1" value="A">A. Forward Deployed Engineer（前沿部署工程师）</label>
+        <label class="opt"><input type="radio" name="q1" value="B">B. Full-stack Developer Engineer</label>
+        <label class="opt"><input type="radio" name="q1" value="C">C. Front-end Development Engineer</label>
+        <label class="opt"><input type="radio" name="q1" value="D">D. Functional Design Engineer</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 2 题 · FDE 定位</div>
+      <div class="q-title">FDE 区别于普通算法工程师的核心是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q2" value="A">A. 论文多</label>
+        <label class="opt"><input type="radio" name="q2" value="B">B. 离客户更近，落地最后一公里（业务 + 工程 + 客户）</label>
+        <label class="opt"><input type="radio" name="q2" value="C">C. 算法更强</label>
+        <label class="opt"><input type="radio" name="q2" value="D">D. 工资更高</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 3 题 · 客户沟通</div>
+      <div class="q-title">客户说"我要一个智能客服"，作为 FDE 第一步应该？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q3" value="A">A. 直接开干</label>
+        <label class="opt"><input type="radio" name="q3" value="B">B. 拆解需求：场景？目标？数据？评测？合规？</label>
+        <label class="opt"><input type="radio" name="q3" value="C">B. 让客户写需求文档</label>
+        <label class="opt"><input type="radio" name="q3" value="D">D. 推荐最新模型</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 4 题 · 项目设计</div>
+      <div class="q-title">PoC（Proof of Concept）的目的是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q4" value="A">A. 交付完整产品</label>
+        <label class="opt"><input type="radio" name="q4" value="B">B. 用最小成本验证方案可行性（2-4 周出 demo）</label>
+        <label class="opt"><input type="radio" name="q4" value="C">C. 写论文</label>
+        <label class="opt"><input type="radio" name="q4" value="D">D. 培训客户</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 5 题 · RAG 进阶</div>
+      <div class="q-title">RAG 检索效果不好时，下列优化方法中效果最有限的是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q5" value="A">A. 优化文档切分策略（按段落/语义切分）</label>
+        <label class="opt"><input type="radio" name="q5" value="B">B. 换更强的 Embedding 模型</label>
+        <label class="opt"><input type="radio" name="q5" value="C">C. 增加 Top-K 召回数量</label>
+        <label class="opt"><input type="radio" name="q5" value="D">D. 把模型从 7B 换成 72B（只换模型不优化 RAG）</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 6 题 · 架构</div>
+      <div class="q-title">企业级 RAG 系统通常不包括哪个模块？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q6" value="A">A. 文档预处理（清洗/切分/Embedding）</label>
+        <label class="opt"><input type="radio" name="q6" value="B">B. 检索（向量检索 + 关键词检索混合）</label>
+        <label class="opt"><input type="radio" name="q6" value="C">C. 重排序（Rerank）</label>
+        <label class="opt"><input type="radio" name="q6" value="D">D. 编译器（Compiler）</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 7 题 · 简历</div>
+      <div class="q-title">简历上项目经历推荐用什么结构？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q7" value="A">A. STAR 法则（Situation/Task/Action/Result）</label>
+        <label class="opt"><input type="radio" name="q7" value="B">B. 只写技术栈</label>
+        <label class="opt"><input type="radio" name="q7" value="C">C. 长篇大论</label>
+        <label class="opt"><input type="radio" name="q7" value="D">D. 写心情</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 8 题 · 自我介绍</div>
+      <div class="q-title">3 分钟自我介绍推荐结构？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q8" value="A">A. 个人信息 + 教育 + 项目 + 优势 + 求职意向</label>
+        <label class="opt"><input type="radio" name="q8" value="B">B. 从小学讲到现在</label>
+        <label class="opt"><input type="radio" name="q8" value="C">C. 背诵简历</label>
+        <label class="opt"><input type="radio" name="q8" value="D">D. 介绍家乡美食</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 9 题 · 数据安全</div>
+      <div class="q-title">客户要求数据不能出域，FDE 应优先推荐？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q9" value="A">A. 用 GPT-4 API</label>
+        <label class="opt"><input type="radio" name="q9" value="B">B. 私有化部署开源模型（如 Qwen2.5 + vLLM）</label>
+        <label class="opt"><input type="radio" name="q9" value="C">C. 用更大的模型</label>
+        <label class="opt"><input type="radio" name="q9" value="D">D. 多问几次客户</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 10 题 · 性能</div>
+      <div class="q-title">客户问"为什么首 token 这么慢"，FDE 应先排查？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q10" value="A">A. Prompt 长度、模型大小、是否启用流式、是否冷启动</label>
+        <label class="opt"><input type="radio" name="q10" value="B">B. 客户电脑太慢</label>
+        <label class="opt"><input type="radio" name="q10" value="C">C. 模型不行</label>
+        <label class="opt"><input type="radio" name="q10" value="D">D. 网络问题</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 11 题 · 成本</div>
+      <div class="q-title">客户问"这个方案要花多少钱"，FDE 应给出？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q11" value="A">A. 一个准确数字</label>
+        <label class="opt"><input type="radio" name="q11" value="B">B. TCO（总拥有成本）拆解：硬件/软件/人力/运维</label>
+        <label class="opt"><input type="radio" name="q11" value="C">C. 让客户自己算</label>
+        <label class="opt"><input type="radio" name="q11" value="D">D. 免费</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 12 题 · 方案 PPT</div>
+      <div class="q-title">FDE 的技术方案 PPT 推荐结构？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q12" value="A">A. 背景 → 方案 → 架构 → 效果 → 成本 → 风险</label>
+        <label class="opt"><input type="radio" name="q12" value="B">B. 直接讲代码</label>
+        <label class="opt"><input type="radio" name="q12" value="C">C. 长篇大论技术细节</label>
+        <label class="opt"><input type="radio" name="q12" value="D">D. 放满截图</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 13 题 · 行业知识</div>
+      <div class="q-title">金融行业 FDE 落地 LLM，最重要的合规要求是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q13" value="A">A. 模型最新</label>
+        <label class="opt"><input type="radio" name="q13" value="B">B. 数据不出域 + 审计日志 + 等保合规</label>
+        <label class="opt"><input type="radio" name="q13" value="C">C. UI 漂亮</label>
+        <label class="opt"><input type="radio" name="q13" value="D">D. 多语言</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 14 题 · Prompt 安全</div>
+      <div class="q-title">"Prompt 注入攻击"指？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q14" value="A">A. 黑客通过网络攻击 API</label>
+        <label class="opt"><input type="radio" name="q14" value="B">B. 用户在输入中塞入恶意指令，劫持模型行为</label>
+        <label class="opt"><input type="radio" name="q14" value="C">C. 模型生成慢</label>
+        <label class="opt"><input type="radio" name="q14" value="D">D. 训练数据有毒</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 15 题 · 模型选型</div>
+      <div class="q-title">客户预算有限 + 中文场景 + 数据敏感，优先推荐？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q15" value="A">A. GPT-4 Turbo</label>
+        <label class="opt"><input type="radio" name="q15" value="B">B. Claude 3.5</label>
+        <label class="opt"><input type="radio" name="q15" value="C">C. Qwen2.5-7B/14B 私有化</label>
+        <label class="opt"><input type="radio" name="q15" value="D">D. LLaMA-70B</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 16 题 · 评估</div>
+      <div class="q-title">FDE 评估 LLM 应用效果，最推荐的方法是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q16" value="A">A. 只看 demo 视频</label>
+        <label class="opt"><input type="radio" name="q16" value="B">B. 用 LLM-as-Judge + 人工抽检 + 业务指标（如解决率）</label>
+        <label class="opt"><input type="radio" name="q16" value="C">C. 凭感觉</label>
+        <label class="opt"><input type="radio" name="q16" value="D">D. 让客户填满意度</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 17 题 · Agent 实战</div>
+      <div class="q-title">Agent 项目中，"工具（Tool）"设计的最佳实践是？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q17" value="A">A. 工具越多越好</label>
+        <label class="opt"><input type="radio" name="q17" value="B">B. 单一职责 + 清晰描述 + 错误处理 + 输入校验</label>
+        <label class="opt"><input type="radio" name="q17" value="C">C. 工具越复杂越好</label>
+        <label class="opt"><input type="radio" name="q17" value="D">D. 工具不写文档</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 18 题 · 软技能</div>
+      <div class="q-title">客户质疑方案时，FDE 应？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q18" value="A">A. 立即反驳</label>
+        <label class="opt"><input type="radio" name="q18" value="B">B. 先倾听理解，用数据和 demo 回应</label>
+        <label class="opt"><input type="radio" name="q18" value="C">C. 让客户自己研究</label>
+        <label class="opt"><input type="radio" name="q18" value="D">D. 沉默</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 19 题 · 心态</div>
+      <div class="q-title">FDE 工作中遇到客户紧急需求 24h 上线，应该？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q19" value="A">A. 拒绝，告知不可能</label>
+        <label class="opt"><input type="radio" name="q19" value="B">B. 拆解 MVP（最小可行版本），先上线核心功能</label>
+        <label class="opt"><input type="radio" name="q19" value="C">C. 加班硬怼</label>
+        <label class="opt"><input type="radio" name="q19" value="D">D. 装死</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q-num">第 20 题 · 职业规划</div>
+      <div class="q-title">FDE 未来 3 年的典型成长路径？</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q20" value="A">A. FDE → 高级 FDE → FDE 负责人 / 解决方案架构师 / 产品经理</label>
+        <label class="opt"><input type="radio" name="q20" value="B">B. 一直做 FDE 不变</label>
+        <label class="opt"><input type="radio" name="q20" value="C">C. 改行</label>
+        <label class="opt"><input type="radio" name="q20" value="D">D. 转销售</label>
+      </div>
+    </div>
+    <button type="button" class="submit-btn" onclick="submitQuiz()">提交答卷</button>
+  </form>
+  <div class="result" id="result"></div>
+</div>
+<script>
+const answers = {q1:'A', q2:'B', q3:'B', q4:'B', q5:'D', q6:'D', q7:'A', q8:'A', q9:'B', q10:'A', q11:'B', q12:'A', q13:'B', q14:'B', q15:'C', q16:'B', q17:'B', q18:'B', q19:'B', q20:'A'};
+const topics = {q1:'FDE 全称', q2:'FDE 核心价值', q3:'需求拆解', q4:'PoC 目的', q5:'RAG 优化', q6:'RAG 架构', q7:'STAR 法则', q8:'自我介绍', q9:'私有化', q10:'性能排查', q11:'TCO 成本', q12:'方案 PPT', q13:'行业合规', q14:'Prompt 注入', q15:'模型选型', q16:'效果评估', q17:'工具设计', q18:'客户沟通', q19:'MVP 思维', q20:'职业规划'};
+function submitQuiz() {
+  let score = 0;
+  const wrong = [];
+  for (let i = 1; i <= 20; i++) {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const correct = answers[`q${i}`];
+    const opts = document.querySelectorAll(`input[name="q${i}"]`);
+    opts.forEach(o => {
+      const lab = o.parentElement;
+      if (o.value === correct) lab.classList.add('correct');
+      if (sel && o === sel && o.value !== correct) { lab.classList.add('wrong'); wrong.push(topics[`q${i}`]); }
+    });
+    if (sel && sel.value === correct) score++;
+  }
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+  const pct = score * 5;
+  const pass = score >= 16;
+  result.innerHTML = `
+    <h2>${pass ? '🎓 毕业快乐！' : '⚠️ 差一点点'}</h2>
+    <div class="score-big">${score}/20</div>
+    <div class="${pass ? 'pass' : 'fail'}">${pass ? `✓ 80 分通过 (${pct}%) · 准备投递吧！` : `未达 80 分 (${pct}%)，需要 ≥16 题`}</div>
+    ${wrong.length > 0 ? `<div class="weakness"><strong>📌 薄弱知识点：</strong><br>${wrong.map(w => '· ' + w).join('<br>')}<br><br>👉 回到对应任务针对性补强，准备好再投递</div>` : '<div class="weakness" style="background:#d1fae5;border-color:#10b981;color:#065f46;"><strong>🏆 全对！</strong>FDE 综合素养到位，可以自信投递、面试、拿 offer！</div>'}
+    <button class="submit-btn" onclick="location.reload()" style="margin-top:14px;">重新测试</button>
+  `;
+  result.scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('input[type=radio]').forEach(r => r.disabled = true);
+}
+</script>
+</body>
+</html>

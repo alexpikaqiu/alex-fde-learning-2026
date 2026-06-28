@@ -1,0 +1,27 @@
+﻿===== C:\Users\WS\AppData 一级子目录（按大小排序）=====
+Local              38,273.88 MB   C:\Users\WS\AppData\Local
+Roaming            20,891.35 MB   C:\Users\WS\AppData\Roaming
+LocalLow               94.89 MB   C:\Users\WS\AppData\LocalLow
+RoamingSogou            0.00 MB   C:\Users\WS\AppData\RoamingSogou
+
+===== C:\Users\WS\AppData\Local 下 Top 20 子目录 =====
+Temp                              18,394.89 MB   
+JianyingPro                        2,883.77 MB   
+Microsoft                          2,832.63 MB   
+kingsoft                           2,774.43 MB   
+WebEx                              1,971.03 MB   
+Programs                           1,304.92 MB   
+sogoupdf                           1,229.55 MB   
+Packages                             912.14 MB   
+Google                               757.07 MB   
+xunjiepdfConverter                   742.14 MB   
+DingTalk_91                          684.52 MB   
+Sogou                                617.25 MB   
+CiscoSparkLauncher                   475.35 MB   
+npm-cache                            464.25 MB   
+@genieworkbuddy-desktop-updater       463.21 MB   
+Doubao                               426.53 MB   
+ynote-desktop-updater                196.91 MB   
+pip                                  177.48 MB   
+xmind-updater                        175.48 MB   
+electron-capsule                     144.01 MB   
