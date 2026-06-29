@@ -1,8 +1,0 @@
-﻿===== 1. C 盘总览 =====
-总计: 185.02 GB | 已用: 174.63 GB | 剩余: 10.40 GB | 已用: 94.4%
-
-===== 2. 四个区域大小 =====
-[A] 用户临时 (C:\Users\WS\AppData\Local\Temp): 18394.93 MB
-[A] 系统临时 (C:\Windows\Temp): 517.81 MB
-[D] 回收站 (C:\.BIN): 0 MB, 0 文件
-[C] 下载文件夹 (D:\Alex.zhao\Downloads): 0 MB, 0 文件

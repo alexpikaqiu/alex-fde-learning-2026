@@ -20,3 +20,6 @@ Thumbs.db
 
 # 环境变量
 .env
+
+# WorkBuddy 工具生成文件
+.workbuddy/
