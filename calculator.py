@@ -22,8 +22,21 @@ def div(a, b):
     else:
         return a / b
 
+def power(a, b):
+    """Return a to the power of b."""
+    return a ** b
+
+
 def main():
     """菜单循环：选 1-4 算，0 退出"""
+    # D3-3 self-test (5 asserts)
+    assert add(1, 2) == 3, "add fail"
+    assert sub(5, 3) == 2, "sub fail"
+    assert mul(2, 3) == 6, "mul fail"
+    assert div(10, 2) == 5.0, "div fail"
+    assert power(2, 3) == 8, "power fail"
+    print("D3-3 self-test 5/5 passed")
+
     while True:
         print("\n=== 计算器 ===")
         print("1.加  2.减  3.乘  4.除  0.退出")
@@ -53,3 +66,4 @@ def main():
 
 
 main()
+
